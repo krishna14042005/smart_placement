@@ -1,46 +1,340 @@
-# Smart Internship & Placement Portal
+# Smart Internship and Placement Portal
 
-A MERN application for students, recruiters, and placement administrators. The React client talks to an Express API backed by MongoDB.
+A full-stack MERN application that centralizes internships and campus placement activities for students, recruiters, and placement administrators.
 
-## Requirements
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [User Roles](#user-roles)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Variables](#environment-variables)
+- [Running the Application](#running-the-application)
+- [API Reference](#api-reference)
+- [Testing](#testing)
+- [Features and Future Enhancements](#features-and-future-enhancements)
+- [Developer](#developer)
+
+## Overview
+
+The Smart Internship and Placement Portal provides a single platform for:
+
+- Students to build profiles, upload resumes, discover opportunities, and track applications.
+- Recruiters to publish opportunities and manage candidate applications.
+- Placement administrators to monitor placement activity and platform statistics.
+
+The application uses role-based authentication, eligibility checks, PDF resume parsing, application notifications, and placement analytics.
+
+## Features
+
+### Student Portal
+
+- Register and sign in.
+- Manage department, CGPA, graduation year, skills, and certifications.
+- Upload a PDF resume.
+- Search internships and full-time opportunities.
+- Filter opportunities by company, location, skills, and minimum salary.
+- View eligibility results based on profile and resume information.
+- Apply for eligible opportunities.
+- Track application status and interview details.
+- View in-app notifications.
+
+### Recruiter Portal
+
+- Register with a company name.
+- Create, edit, close, reopen, and delete opportunities.
+- Define department, CGPA, graduation year, and skill requirements.
+- Review applications and candidate profiles.
+- Download candidate resumes.
+- Shortlist candidates or mark applications as rejected.
+- Schedule interviews and send application notifications.
+
+### Admin Portal
+
+- Create an admin account through the server command.
+- View all opportunities and applications.
+- Manage candidate status and interview schedules.
+- View student, recruiter, opportunity, application, selected-candidate, and placement-rate statistics.
+
+### Advanced Features
+
+- JWT authentication with seven-day tokens.
+- Password hashing with bcrypt.
+- Role-based API authorization.
+- PDF resume upload and text extraction.
+- Skill and eligibility matching.
+- Duplicate application prevention.
+- Optional SMTP email notifications.
+- Responsive React dashboard.
+
+## User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Student | Create a profile, upload a resume, search opportunities, apply, and track applications. |
+| Recruiter | Post opportunities and manage applicants for their own company. |
+| Admin | Manage platform-wide opportunities and applications and view placement analytics. |
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, JavaScript, CSS, Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, bcryptjs |
+| File Upload | Multer |
+| Resume Parsing | pdf-parse |
+| Email | Nodemailer |
+| Testing | Node.js built-in test runner |
+
+## System Architecture
+
+```text
+React Frontend
+      |
+      | HTTP and Bearer JWT
+      v
+Express REST API
+      |
+      | Mongoose
+      v
+MongoDB
+```
+
+The API is mounted under `/api`. The frontend communicates with the backend through `client/src/api.js`. MongoDB stores users, opportunities, applications, and notifications.
+
+## Project Structure
+
+```text
+smart/
+|-- client/
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- api.js
+|   |   |-- main.jsx
+|   |   `-- styles.css
+|   `-- package.json
+|-- server/
+|   |-- src/
+|   |   |-- config/
+|   |   |-- middleware/
+|   |   |-- models/
+|   |   |-- routes/
+|   |   |-- scripts/
+|   |   |-- services/
+|   |   |-- utils/
+|   |   |-- app.js
+|   |   `-- server.js
+|   |-- uploads/
+|   |-- .env.example
+|   `-- package.json
+|-- package.json
+`-- README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
 
 - Node.js 20 or newer
-- MongoDB running locally, or a MongoDB connection string
+- npm
+- MongoDB running locally or a MongoDB Atlas connection string
+- Git
 
-## Run locally
+### Clone the Repository
 
-1. Install dependencies from this folder:
+```bash
+git clone <your-repository-url>
+cd smart
+```
 
-   ```sh
-   npm install
-   ```
+### Install Dependencies
 
-2. Copy `server/.env.example` to `server/.env` (`Copy-Item server\.env.example server\.env` in PowerShell) and set `MONGO_URI` and a long random `JWT_SECRET`.
-3. Start the API and React app:
+From the repository root:
 
-   ```sh
-   npm run dev
-   ```
+```bash
+npm install
+```
 
-The client runs at `http://localhost:5173` and the API at `http://localhost:5000`. Create a student or recruiter account in the app. Public registration cannot grant the admin role. To create an admin using the server environment:
+This installs the root tooling and both workspace dependencies.
 
-```sh
+### Configure the Server
+
+Copy the environment example:
+
+PowerShell:
+
+```powershell
+Copy-Item server\.env.example server\.env
+```
+
+Update `MONGO_URI` and `JWT_SECRET` in `server/.env`.
+
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---:|---|
+| `PORT` | No | API port. Defaults to `5000`. |
+| `MONGO_URI` | Yes | MongoDB connection string. |
+| `JWT_SECRET` | Yes | Secret used to sign authentication tokens. |
+| `CLIENT_URL` | No | Allowed frontend origin. Defaults to `http://localhost:5173`. |
+| `SMTP_HOST` | No | SMTP server host for email notifications. |
+| `SMTP_PORT` | No | SMTP server port. |
+| `SMTP_SECURE` | No | Set to `true` for implicit TLS. |
+| `SMTP_USER` | No | SMTP account username. |
+| `SMTP_PASS` | No | SMTP account password. |
+| `SMTP_FROM` | No | Sender email address. |
+
+`SMTP_*` settings are optional. The application continues to create in-app notifications when SMTP is not configured.
+
+## Running the Application
+
+Start the API and React client together:
+
+```bash
+npm run dev
+```
+
+The application is available at:
+
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:5000`
+- Health check: `http://localhost:5000/api/health`
+
+Create a student or recruiter account through the registration form. Public registration does not allow admin role creation.
+
+### Create an Admin Account
+
+```bash
 npm run create-admin --workspace server -- admin@example.com "a-long-password" "Portal Admin"
 ```
 
-## Included workflows
+Sign in with the created account to access the admin dashboard.
 
-- JWT sign-up/sign-in with student and recruiter roles
-- Student profile editing and PDF resume uploads
-- Job and internship search, eligibility checks, and applications
-- Recruiter job posting and applicant status management
-- Interview scheduling with in-app alerts
-- Resume text skill matching, advanced opportunity filters, and certifications
-- Optional SMTP email alerts when SMTP settings are configured
-- Admin eligibility and placement analytics
+### Run Workspace Commands Separately
 
-Set `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` in `server/.env` to send email; otherwise notifications remain available in the portal.
+```bash
+npm run dev --workspace server
+npm run dev --workspace client
+npm run build
+npm run lint
+npm test
+```
 
-## API
+## API Reference
 
-All API routes are under `/api`. `GET /api/health` checks server status. Protected routes use `Authorization: Bearer <token>`.
+All endpoints are prefixed with `/api`. Protected endpoints require:
+
+```text
+Authorization: Bearer <token>
+```
+
+### Authentication
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/auth/register` | Public | Register a student or recruiter. |
+| POST | `/api/auth/login` | Public | Sign in and receive a JWT. |
+| GET | `/api/auth/me` | Authenticated | Get the current user. |
+
+Registration requires `fullName`, `email`, and `password`. Recruiters must also provide `companyName`. Login requires `email` and `password`. Public registration accepts only `student` and `recruiter` roles.
+
+### Profile
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| GET | `/api/profile` | Student | Get the student profile. |
+| PATCH | `/api/profile` | Student | Update profile information. |
+| POST | `/api/profile/resume` | Student | Upload a PDF resume. |
+| GET | `/api/profile/resume` | Student | Download the uploaded resume. |
+
+Profile updates accept `department`, `cgpa`, `graduationYear`, `skills`, and `certifications`. Resume uploads use multipart form data with the field name `resume`; the file must be PDF and no larger than 5 MB.
+
+### Opportunities
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| GET | `/api/opportunities` | Public or student | List open opportunities and optional eligibility results. |
+| GET | `/api/opportunities/mine` | Recruiter or admin | List managed opportunities. |
+| GET | `/api/opportunities/:id` | Public | Get an opportunity. |
+| POST | `/api/opportunities` | Recruiter or admin | Create an opportunity. |
+| PATCH | `/api/opportunities/:id` | Owner recruiter or admin | Update or change opportunity status. |
+| DELETE | `/api/opportunities/:id` | Owner recruiter or admin | Delete an opportunity and its applications. |
+
+Supported opportunity query parameters include `search`, `type`, `company`, `location`, `skills`, and `minSalary`.
+
+Create and update requests support `title`, `type`, `location`, `workMode`, `description`, `salary` or `salaryMin`, `departments`, `minimumCgpa`, `graduationYear`, `skills`, and `deadline`. `type` must be `Internship` or `Full-time`; opportunity status must be `open` or `closed`. Recruiters can manage only opportunities they created, while admins can manage all opportunities.
+
+### Applications
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/applications/:opportunityId` | Student | Apply for an opportunity. |
+| GET | `/api/applications/mine` | Student | List the student's applications. |
+| GET | `/api/applications/managed` | Recruiter or admin | List applications managed by the user. |
+| PATCH | `/api/applications/:applicationId/status` | Recruiter or admin | Update application status. |
+| PUT | `/api/applications/:applicationId/interview` | Recruiter or admin | Schedule an interview. |
+| GET | `/api/applications/:applicationId/resume` | Authorized user | Download an applicant resume. |
+
+Status updates accept `shortlisted`, `interview`, `selected`, or `rejected`. Interview scheduling requires a future `scheduledAt`, a `mode` of `Online` or `On-site`, a non-empty `location`, and optional `notes`.
+
+### Notifications and Analytics
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| GET | `/api/notifications` | Authenticated | Get recent notifications and unread count. |
+| PATCH | `/api/notifications/read-all` | Authenticated | Mark all notifications as read. |
+| PATCH | `/api/notifications/:notificationId/read` | Authenticated | Mark one notification as read. |
+| GET | `/api/analytics` | Admin | Get placement dashboard statistics. |
+| GET | `/api/health` | Public | Check API availability. |
+
+## Testing
+
+Run the server test suite:
+
+```bash
+npm test
+```
+
+The tests cover server-side eligibility logic. Important workflows to validate manually include registration and login, role restrictions, profile updates, resume upload, eligibility checks, opportunity management, application submission, status updates, interview scheduling, notifications, and analytics.
+
+### Validation Checklist
+
+- MongoDB connection succeeds.
+- Frontend and backend communicate correctly.
+- Student, recruiter, and admin permissions are enforced.
+- Invalid or expired opportunities cannot receive applications.
+- Duplicate applications are rejected.
+- Resume uploads accept valid PDF files and reject unsupported or oversized files.
+- Application status and interview notifications are created.
+- Placement analytics match application records.
+
+## Features and Future Enhancements
+
+Potential future improvements include:
+
+- AI-based resume screening.
+- Advanced resume and job skill matching.
+- Automated interview scheduling.
+- AI-powered career recommendations.
+- Online aptitude and coding assessments.
+- Real-time notifications.
+- Video interview integration.
+- Department-level placement reports.
+- CSV and PDF report exports.
+
+## Developer
+
+**Developer:** Krishna Prathap G
+
+**Department:** Computer Science and Engineering
+
+**College:** Sri Eshwar College of Engineering
+
+**Project:** Smart Internship and Placement Management Portal
+
+**Repository:** <your-github-repository-url>
