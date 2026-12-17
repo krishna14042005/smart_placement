@@ -327,14 +327,8 @@ Potential future improvements include:
 - Department-level placement reports.
 - CSV and PDF report exports.
 
-## Developer
+Complete these fields before submission:
 
-**Developer:** Krishna Prathap G
-
-**Department:** Computer Science and Engineering
-
-**College:** Sri Eshwar College of Engineering
-
-**Project:** Smart Internship and Placement Management Portal
-
-**Repository:** <your-github-repository-url>
+- **Developer:** `[Krishnaprathap G]`
+- **Email:** `[krishnaprathap.g2023lcse@sece.ac.in]`
+- **GitHub:** `[https://github.com/krishna14042005]`
