@@ -6,6 +6,7 @@ A full-stack MERN application that centralizes internships and campus placement 
 
 - [Overview](#overview)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [User Roles](#user-roles)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
@@ -69,6 +70,18 @@ The application uses role-based authentication, eligibility checks, PDF resume p
 - Duplicate application prevention.
 - Optional SMTP email notifications.
 - Responsive React dashboard.
+
+## Screenshots
+
+| | |
+|---|---|
+| <a href="screenshots/Screenshot%202026-12-13%20191137.png"><img src="screenshots/Screenshot%202026-12-13%20191137.png" alt="Portal screenshot 1" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191156.png"><img src="screenshots/Screenshot%202026-12-13%20191156.png" alt="Portal screenshot 2" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20191327.png"><img src="screenshots/Screenshot%202026-12-13%20191327.png" alt="Portal screenshot 3" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191347.png"><img src="screenshots/Screenshot%202026-12-13%20191347.png" alt="Portal screenshot 4" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20191401.png"><img src="screenshots/Screenshot%202026-12-13%20191401.png" alt="Portal screenshot 5" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191416.png"><img src="screenshots/Screenshot%202026-12-13%20191416.png" alt="Portal screenshot 6" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20191441.png"><img src="screenshots/Screenshot%202026-12-13%20191441.png" alt="Portal screenshot 7" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191538.png"><img src="screenshots/Screenshot%202026-12-13%20191538.png" alt="Portal screenshot 8" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20191602.png"><img src="screenshots/Screenshot%202026-12-13%20191602.png" alt="Portal screenshot 9" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191617.png"><img src="screenshots/Screenshot%202026-12-13%20191617.png" alt="Portal screenshot 10" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20191632.png"><img src="screenshots/Screenshot%202026-12-13%20191632.png" alt="Portal screenshot 11" width="440"></a> | <a href="screenshots/Screenshot%202026-12-13%20191650.png"><img src="screenshots/Screenshot%202026-12-13%20191650.png" alt="Portal screenshot 12" width="440"></a> |
+| <a href="screenshots/Screenshot%202026-12-13%20210954.png"><img src="screenshots/Screenshot%202026-12-13%20210954.png" alt="Portal screenshot 13" width="440"></a> | |
 
 ## User Roles
 
