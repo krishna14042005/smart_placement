@@ -327,7 +327,7 @@ Potential future improvements include:
 - Department-level placement reports.
 - CSV and PDF report exports.
 
-Complete these fields before submission:
+Developer:
 
 - **Developer:** `[Krishnaprathap G]`
 - **Email:** `[krishnaprathap.g2023lcse@sece.ac.in]`
