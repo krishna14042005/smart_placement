@@ -1,6 +1,16 @@
 # Smart Internship and Placement Portal
 
-A full-stack MERN application that centralizes internships and campus placement activities for students, recruiters, and placement administrators.
+In many educational institutions, internship and placement activities are managed through manual processes, spreadsheets, emails, and multiple disconnected platforms. These traditional methods make it difficult for students to track internship opportunities, placement notifications, application status, eligibility criteria, interview schedules, and recruitment updates in a centralized manner.
+
+Placement officers also face challenges in managing student profiles, verifying eligibility, coordinating company recruitment activities, maintaining placement records, and generating reports. Similarly, companies may find it difficult to identify eligible candidates and manage recruitment activities efficiently.
+
+The proposed Smart Internship and Placement Management Portal aims to develop a centralized, web-based platform using the MERN Stack (MongoDB, Express.js, React.js, and Node.js) to simplify and automate internship and campus placement activities.
+
+The system provides separate dashboards for students, placement officers (administrators), and recruiters. Students can create profiles, upload resumes, explore internship and job opportunities, check eligibility, apply for opportunities, and track their application status. Placement officers can manage student information, company details, job postings, eligibility criteria, recruitment drives, interview schedules, and placement statistics. Recruiters can post job openings, view eligible applicants, shortlist candidates, and update recruitment results.
+
+Additionally, the portal provides automated notifications, application tracking, resume management, advanced search and filtering, and analytical dashboards to improve transparency and communication between students, institutions, and recruiters.
+
+The main objective is to reduce manual workload, improve recruitment coordination, provide equal access to opportunities, and create an efficient, transparent, and organized internship and placement management process.
 
 ## Table of Contents
 
